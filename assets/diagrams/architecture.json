@@ -1,0 +1,151 @@
+{
+  "name": "Prompting Toolkit",
+  "children": [
+    {
+      "name": "Packages",
+      "children": [
+        {
+          "name": "hook (packages/hook)",
+          "children": [
+            {
+              "name": "Real-time prompt enhancement"
+            },
+            {
+              "name": "Claude Code integration"
+            },
+            {
+              "name": "Noise Cleaning"
+            },
+            {
+              "name": "Complexity Analysis"
+            },
+            {
+              "name": "Domain Detection"
+            },
+            {
+              "name": "Choice UI"
+            },
+            {
+              "name": "Multi-terminal Safe"
+            }
+          ]
+        },
+        {
+          "name": "framework (packages/framework)",
+          "children": [
+            {
+              "name": "Advanced strategy library"
+            },
+            {
+              "name": "23+ prompting strategies"
+            },
+            {
+              "name": "Meta-Prompt Optimization (GA/DE)"
+            },
+            {
+              "name": "Context-Aware Selection"
+            },
+            {
+              "name": "Performance Monitoring"
+            },
+            {
+              "name": "Constitutional Compliance"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Contributing Guidelines",
+      "children": [
+        {
+          "name": "Getting Started",
+          "children": [
+            {
+              "name": "Python 3.9+"
+            },
+            {
+              "name": "Git"
+            },
+            {
+              "name": "Prompt engineering familiarity"
+            }
+          ]
+        },
+        {
+          "name": "Development Workflow",
+          "children": [
+            {
+              "name": "Fork and Branch"
+            },
+            {
+              "name": "Make Changes"
+            },
+            {
+              "name": "Commit (feat, fix, docs, etc.)"
+            },
+            {
+              "name": "Push and Create PR"
+            }
+          ]
+        },
+        {
+          "name": "Testing",
+          "children": [
+            {
+              "name": "Unit and Integration tests"
+            },
+            {
+              "name": "pytest-asyncio"
+            },
+            {
+              "name": "pytest-mock"
+            }
+          ]
+        },
+        {
+          "name": "Documentation",
+          "children": [
+            {
+              "name": "Google docstring style"
+            },
+            {
+              "name": "Type hints"
+            },
+            {
+              "name": "README/Example updates"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Code Quality",
+      "children": [
+        {
+          "name": "Black (Formatting)"
+        },
+        {
+          "name": "Ruff (Linting)"
+        },
+        {
+          "name": "mypy (Type Checking)"
+        }
+      ]
+    },
+    {
+      "name": "Support & Recognition",
+      "children": [
+        {
+          "name": "GitHub Issues/Discussions"
+        },
+        {
+          "name": "CONTRIBUTORS.md listing"
+        },
+        {
+          "name": "Release notes mention"
+        }
+      ]
+    }
+  ]
+}
