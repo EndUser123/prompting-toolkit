@@ -34,7 +34,7 @@ Be respectful, inclusive, and constructive. We're all here to build better promp
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/prompting-toolkit.git
+git clone https://github.com/csf-dev/prompting-toolkit.git
 cd prompting-toolkit
 
 # Create virtual environment
@@ -71,7 +71,7 @@ black --check packages/
 ```bash
 # Fork the repository on GitHub
 # Clone your fork
-git clone https://github.com/yourusername/prompting-toolkit.git
+git clone https://github.com/csf-dev/prompting-toolkit.git
 cd prompting-toolkit
 
 # Create a feature branch

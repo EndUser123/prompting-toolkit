@@ -31,7 +31,7 @@ For production use from GitHub:
 
 ```bash
 # Clone to packages directory
-git clone https://github.com/yourusername/prompt-enhancement.git ~/.claude/hooks/_packages/prompt-enhancement
+git clone https://github.com/csf-dev/prompt-enhancement.git ~/.claude/hooks/_packages/prompt-enhancement
 
 # Or download and extract release to ~/.claude/hooks/_packages/prompt-enhancement/
 ```

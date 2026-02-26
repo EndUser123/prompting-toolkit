@@ -54,7 +54,7 @@ cp -r prompt-enhancement ~/.claude/hooks/_packages/
 # New location
 cp -r prompting-toolkit/packages/hook ~/.claude/hooks/_packages/prompt-hook
 # OR just clone the monorepo to P:/packages/
-git clone https://github.com/yourusername/prompting-toolkit.git P:/packages/prompting-toolkit
+git clone https://github.com/csf-dev/prompting-toolkit.git P:/packages/prompting-toolkit
 ```
 
 ### Code Migration
@@ -196,8 +196,8 @@ If you need to rollback to the original packages:
 
 ```bash
 # Clone original repos
-git clone https://github.com/yourusername/prompt-enhancement.git
-git clone https://github.com/yourusername/prompting-framework.git
+git clone https://github.com/csf-dev/prompt-enhancement.git
+git clone https://github.com/csf-dev/prompting-framework.git
 
 # Use as before
 ```

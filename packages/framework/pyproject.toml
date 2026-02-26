@@ -53,9 +53,9 @@ test = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/yourusername/prompting-toolkit"
+Homepage = "https://github.com/csf-dev/prompting-toolkit"
 Documentation = "https://prompting-framework.readthedocs.io"
-Repository = "https://github.com/yourusername/prompting-toolkit"
+Repository = "https://github.com/csf-dev/prompting-toolkit"
 
 [tool.setuptools.packages.find]
 where = ["src"]

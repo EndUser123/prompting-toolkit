@@ -188,7 +188,7 @@ pytest
 ### Option A: Local Development (Monorepo)
 
 ```bash
-git clone https://github.com/yourusername/prompting-toolkit.git
+git clone https://github.com/csf-dev/prompting-toolkit.git
 cd prompting-toolkit
 
 # Install both packages in editable mode
@@ -300,4 +300,4 @@ Built with:
 
 ---
 
-**Author:** [Your Name] | **GitHub:** [@yourusername](https://github.com/yourusername)
+**Author:** [Your Name] | **GitHub:** [@csf-dev](https://github.com/csf-dev)
