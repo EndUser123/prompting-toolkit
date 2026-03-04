@@ -33,7 +33,6 @@ git clone <repo-url> P:/packages/prompting-toolkit
 - ✅ Fine-grained control over hook priorities and execution order
 - ✅ Easy to debug and test hooks via router
 - ✅ Can add custom preprocessing/postprocessing in router
-- ✅ Ideal for resume material: demonstrates mastery of Claude Code's extensibility
 
 ### Mode B: Default Claude Code Installation (Standard Claude Code Users)
 
