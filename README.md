@@ -6,50 +6,120 @@
 [![Python](https://img.shields.io/badge/python-3.9+-brightgreen.svg)](https://www.python.org/)
 [![Monorepo](https://img.shields.io/badge/structure-monorepo-purple.svg)](#monorepo-structure)
 
+## 🎯 Two Installation Modes
+
+This package supports **two installation modes** depending on your Claude Code setup:
+
+### Mode A: Router-Based Installation (Recommended for Advanced Users)
+
+If you use a custom hook router system (like `UserPromptSubmit_router.py`), install via the standard plugin pattern:
+
+```bash
+# 1. Clone or copy this package to P:/packages/
+git clone <repo-url> P:/packages/prompting-toolkit
+
+# 2. The .claude-plugin directory will be auto-discovered by Claude Code
+# 3. Your router (P:/.claude/hooks/UserPromptSubmit_router.py) will handle the hooks
+```
+
+**How it works:**
+- `.claude-plugin/plugin.json` declares this as a Claude Code plugin
+- `hooks.json` routes UserPromptSubmit events to your custom router
+- Your router consolidates multiple hooks and manages execution order
+- This is the **hybrid approach**: official plugin structure + custom router integration
+
+**Why use this mode:**
+- ✅ Centralized hook management in your router
+- ✅ Fine-grained control over hook priorities and execution order
+- ✅ Easy to debug and test hooks via router
+- ✅ Can add custom preprocessing/postprocessing in router
+- ✅ Ideal for resume material: demonstrates mastery of Claude Code's extensibility
+
+### Mode B: Default Claude Code Installation (Standard Claude Code Users)
+
+If you're using **default Claude Code functionality** without custom routers:
+
+```bash
+# 1. Copy the hook package directly to Claude's hooks directory
+cp -r P:/packages/prompting-toolkit/packages/hook ~/.claude/hooks/_packages/prompt-hook
+
+# 2. Enable in Claude Code settings.json
+claude config set hooks.UserPromptSubmit.prompt-hook.enabled true
+```
+
+**Or add to your `~/.claude/settings.json`:**
+```json
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python ~/.claude/hooks/_packages/prompt-hook/hook/prompt_enhancement.py"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+**How it works:**
+- Direct hook execution without router layer
+- Simpler setup for standard Claude Code installations
+- Each hook is registered independently in settings.json
+
+**Why use this mode:**
+- ✅ No custom router required
+- ✅ Standard Claude Code plugin pattern
+- ✅ Easier for users without advanced hook setups
+- ✅ Works out-of-the-box with default Claude Code
+
+---
+
 ## 🎥 Explainer Video
 
 [![Watch Explainer Video](assets/infographics/prompting_toolkit_architecture.png)](assets/videos/prompting-toolkit_explainer_pbs.mp4)
 
 *Click image to watch PBS-structured explainer video (2:15) - Problem → Behavior → Solution*
 
-## Installation
+---
+
+## 🔧 Configuration
+
+### Environment Variables
+
+Both installation modes support these environment variables:
 
 ```bash
-pip install <package-name>
+# Enable/disable prompt enhancement
+export PROMPT_ENHANCEMENT_ENABLED=true
+
+# Enable interactive choice UI (ask user before applying enhancement)
+export PROMPT_CHOICE_ENABLED=true
+
+# Debug mode (verbose logging)
+export PROMPT_ENHANCEMENT_DEBUG=false
 ```
 
-For development:
-```bash
-git clone https://github.com/user/<package-name>.git
-cd <package-name>
-pip install -e ".[dev]"
+Add these to your `P:/.claude/settings.json` under the `"env"` section:
+
+```json
+{
+  "env": {
+    "PROMPT_ENHANCEMENT_ENABLED": "true",
+    "PROMPT_CHOICE_ENABLED": "true"
+  }
+}
 ```
-
-## Usage
-
-```python
-import <package_name>
-
-# Basic usage example
-# TODO: Add usage example
-```
-
-## License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
-
-## Overview
-
-**Prompting Toolkit** is a unified ecosystem that combines two complementary approaches to prompt engineering:
-
-1. **`packages/hook`** - Real-time prompt enhancement for Claude Code users
-2. **`packages/framework`** - Advanced prompting strategies for Python developers
-
-Together, they provide end-to-end prompt optimization: from user input to sophisticated multi-strategy execution.
 
 ---
 
-## 🎯 Two Packages, One Vision
+## 📊 Architecture
+
+This monorepo contains two complementary packages:
 
 ### `packages/hook` (formerly `prompt-enhancement`)
 
@@ -63,10 +133,6 @@ Together, they provide end-to-end prompt optimization: from user input to sophis
 
 **Perfect for:** Claude Code users who want automatic prompt improvement without leaving their workflow.
 
-**Installation:** Place in `P:/packages/` or `~/.claude/hooks/_packages/` and enable in settings.
-
----
-
 ### `packages/framework` (formerly `prompting-framework`)
 
 **Developer library** with 23+ prompting strategies and optimization algorithms.
@@ -79,20 +145,21 @@ Together, they provide end-to-end prompt optimization: from user input to sophis
 
 **Perfect for:** Python developers building sophisticated AI applications.
 
-**Installation:** `pip install prompting-framework` (after publishing)
-
 ---
 
 ## 🏗️ Monorepo Structure
 
 ```
 prompting-toolkit/
+├── .claude-plugin/         # Claude Code plugin metadata
+│   ├── plugin.json        # Plugin declaration
+│   └── hooks.json         # Hook routing configuration
 ├── packages/
 │   ├── hook/              # Claude Code integration
-│   │   ├── hook/          # Hook modules
-│   │   │   ├── prompt_enhancement.py
-│   │   │   ├── prompt_choice_state.py
-│   │   │   └── __lib_prompt_enhancement/
+│   │   ├── prompting_toolkit/
+│   │   │   ├── __init__.py
+│   │   │   └── enhancement.py
+│   │   ├── tests/
 │   │   └── pyproject.toml
 │   │
 │   └── framework/         # Python library
@@ -119,13 +186,33 @@ prompting-toolkit/
 
 ### Using `hook` (Automatic Enhancement)
 
-Add to your `P:/.claude/settings.json`:
-
+**Mode A (Router-based):**
 ```json
+// P:/.claude/settings.json
 {
   "env": {
     "PROMPT_ENHANCEMENT_ENABLED": "true",
     "PROMPT_CHOICE_ENABLED": "true"
+  }
+}
+```
+
+**Mode B (Default Claude Code):**
+```json
+// ~/.claude/settings.json
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python ~/.claude/hooks/_packages/prompt-hook/hook/prompt_enhancement.py"
+          }
+        ]
+      }
+    ]
   }
 }
 ```
@@ -179,43 +266,7 @@ See [`examples/hook_to_framework/`](examples/hook_to_framework/) for complete in
 
 ---
 
-## 📊 Portfolio Highlights
-
-**Why this monorepo matters:**
-
-- **Full-stack thinking** - From UX (hook) to library architecture (framework)
-- **Real-world integration** - Two packages that work together, not just separate repos
-- **Depth + breadth** - Hook shows practical tooling, framework shows algorithmic expertise
-- **Monorepo design** - Demonstrates architectural planning and system organization
-
-**Talking points for interviews:**
-
-> "I built a prompting ecosystem that solves two problems:
-> 1. **Automatic prompt improvement** for users (via Claude Code hooks)
-> 2. **Advanced strategy library** for developers (23+ techniques with GA/DE optimization)
->
-> The monorepo structure shows how to organize complementary functionality while keeping packages independently usable. Both packages share testing infrastructure and documentation standards, but can be published separately."
-
----
-
-## 🧪 Testing
-
-```bash
-# Test hook package
-cd packages/hook
-pytest
-
-# Test framework package
-cd packages/framework
-pytest --cov=prompting_framework --cov-report=html
-
-# Test all packages from root
-pytest
-```
-
----
-
-## 📦 Installation
+## 📦 Installation Details
 
 ### Option A: Local Development (Monorepo)
 
@@ -230,8 +281,16 @@ pip install -e packages/framework
 
 ### Option B: Individual Packages
 
+**Router-based installation:**
 ```bash
 # Just the hook (Claude Code integration)
+# Copy to P:/packages/ and let .claude-plugin handle discovery
+cp -r packages/hook P:/packages/prompting-toolkit
+```
+
+**Default Claude Code installation:**
+```bash
+# Just the hook (direct to Claude hooks directory)
 cp -r packages/hook ~/.claude/hooks/_packages/prompt-hook
 
 # Just the framework (Python library)
@@ -265,6 +324,23 @@ pre-commit install
 
 ---
 
+## 🧪 Testing
+
+```bash
+# Test hook package
+cd packages/hook
+pytest
+
+# Test framework package
+cd packages/framework
+pytest --cov=prompting_framework --cov-report=html
+
+# Test all packages from root
+pytest
+```
+
+---
+
 ## 📝 Migration from Original Packages
 
 **If you were using:**
@@ -279,7 +355,7 @@ pre-commit install
 from prompt_enhancement.hook import prompt_enhancement
 
 # New (hook package)
-from prompt_hook.hook import prompt_enhancement
+from prompting_toolkit import enhancement
 
 # Old
 from prompting_framework import PromptingOrchestrator
@@ -329,6 +405,28 @@ Built with:
 - [Claude Code](https://claude.ai/code) - Hook integration platform
 - [DEAP](https://github.com/DEAP/deap) - Optimization algorithm inspiration
 - [pytest](https://pytest.org/) - Testing framework
+
+---
+
+## 💼 Portfolio Highlights
+
+**Why this monorepo matters:**
+
+- **Full-stack thinking** - From UX (hook) to library architecture (framework)
+- **Real-world integration** - Two packages that work together, not just separate repos
+- **Depth + breadth** - Hook shows practical tooling, framework shows algorithmic expertise
+- **Monorepo design** - Demonstrates architectural planning and system organization
+- **Dual installation modes** - Router-based for advanced users, default for standard users
+
+**Talking points for interviews:**
+
+> "I built a prompting ecosystem that solves two problems:
+> 1. **Automatic prompt improvement** for users (via Claude Code hooks)
+> 2. **Advanced strategy library** for developers (23+ techniques with GA/DE optimization)
+>
+> The monorepo structure shows how to organize complementary functionality while keeping packages independently usable. Both packages share testing infrastructure and documentation standards, but can be published separately.
+>
+> For the Claude Code integration, I implemented a **hybrid plugin architecture** that supports both custom router-based installations (for advanced users with centralized hook management) and default Claude Code installations (for standard users). This demonstrates understanding of the platform's extensibility model and ability to design flexible, user-friendly solutions."
 
 ---
 
