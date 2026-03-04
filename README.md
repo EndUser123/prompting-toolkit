@@ -407,26 +407,4 @@ Built with:
 
 ---
 
-## 💼 Portfolio Highlights
-
-**Why this monorepo matters:**
-
-- **Full-stack thinking** - From UX (hook) to library architecture (framework)
-- **Real-world integration** - Two packages that work together, not just separate repos
-- **Depth + breadth** - Hook shows practical tooling, framework shows algorithmic expertise
-- **Monorepo design** - Demonstrates architectural planning and system organization
-- **Dual installation modes** - Router-based for advanced users, default for standard users
-
-**Talking points for interviews:**
-
-> "I built a prompting ecosystem that solves two problems:
-> 1. **Automatic prompt improvement** for users (via Claude Code hooks)
-> 2. **Advanced strategy library** for developers (23+ techniques with GA/DE optimization)
->
-> The monorepo structure shows how to organize complementary functionality while keeping packages independently usable. Both packages share testing infrastructure and documentation standards, but can be published separately.
->
-> For the Claude Code integration, I implemented a **hybrid plugin architecture** that supports both custom router-based installations (for advanced users with centralized hook management) and default Claude Code installations (for standard users). This demonstrates understanding of the platform's extensibility model and ability to design flexible, user-friendly solutions."
-
----
-
 **Author:** [Your Name] | **GitHub:** [@csf-dev](https://github.com/csf-dev)
