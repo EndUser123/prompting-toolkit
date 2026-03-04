@@ -168,3 +168,5 @@ packages/framework/.coverage
 *.swp
 temp/
 tmp/
+*.pyc
+__pycache__/

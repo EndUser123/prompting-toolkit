@@ -6,6 +6,38 @@
 [![Python](https://img.shields.io/badge/python-3.9+-brightgreen.svg)](https://www.python.org/)
 [![Monorepo](https://img.shields.io/badge/structure-monorepo-purple.svg)](#monorepo-structure)
 
+## 🎥 Explainer Video
+
+[![Watch Explainer Video](assets/infographics/prompting_toolkit_architecture.png)](assets/videos/prompting-toolkit_explainer_pbs.mp4)
+
+*Click image to watch PBS-structured explainer video (2:15) - Problem → Behavior → Solution*
+
+## Installation
+
+```bash
+pip install <package-name>
+```
+
+For development:
+```bash
+git clone https://github.com/user/<package-name>.git
+cd <package-name>
+pip install -e ".[dev]"
+```
+
+## Usage
+
+```python
+import <package_name>
+
+# Basic usage example
+# TODO: Add usage example
+```
+
+## License
+
+This project is licensed under the MIT License - see the LICENSE file for details.
+
 ## Overview
 
 **Prompting Toolkit** is a unified ecosystem that combines two complementary approaches to prompt engineering:
