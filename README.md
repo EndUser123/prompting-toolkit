@@ -6,6 +6,17 @@
 [![Python](https://img.shields.io/badge/python-3.9+-brightgreen.svg)](https://www.python.org/)
 [![Monorepo](https://img.shields.io/badge/structure-monorepo-purple.svg)](#monorepo-structure)
 
+## 📺 Assets & Media
+
+Explainer videos and architecture diagrams are available in the [assets/](./assets/) directory:
+
+- **Explainer Video**: [![Watch Explainer Video](assets/infographics/prompting_toolkit_architecture.png)](assets/videos/prompting-toolkit_explainer_pbs.mp4)
+  *Click image to watch PBS-structured explainer video (2:15) - Problem → Behavior → Solution*
+- **Architecture Diagram**: See [assets/diagrams/architecture.md](./assets/diagrams/architecture.md) for system design overview
+- **Integration Examples**: See [assets/examples/](./assets/examples/) for hook and framework integration patterns
+
+Note: Media assets are generated using NotebookLM and Claude Code's built-in diagramming tools.
+
 ## 🎯 Two Installation Modes
 
 This package supports **two installation modes** depending on your Claude Code setup:
@@ -76,16 +87,6 @@ claude config set hooks.UserPromptSubmit.prompt-hook.enabled true
 - ✅ Easier for users without advanced hook setups
 - ✅ Works out-of-the-box with default Claude Code
 
----
-
-## 🎥 Explainer Video
-
-[![Watch Explainer Video](assets/infographics/prompting_toolkit_architecture.png)](assets/videos/prompting-toolkit_explainer_pbs.mp4)
-
-*Click image to watch PBS-structured explainer video (2:15) - Problem → Behavior → Solution*
-
----
-
 ## 🔧 Configuration
 
 ### Environment Variables
@@ -114,8 +115,6 @@ Add these to your `P:/.claude/settings.json` under the `"env"` section:
 }
 ```
 
----
-
 ## 📊 Architecture
 
 This monorepo contains two complementary packages:
@@ -143,8 +142,6 @@ This monorepo contains two complementary packages:
 - 🛡️ **Constitutional Compliance** - Safety constraints built into the framework
 
 **Perfect for:** Python developers building sophisticated AI applications.
-
----
 
 ## 🏗️ Monorepo Structure
 
@@ -178,8 +175,6 @@ prompting-toolkit/
 ├── LICENSE                # MIT
 └── OLD_*.md               # Original package docs (preserved)
 ```
-
----
 
 ## 🚀 Quick Start
 
@@ -218,8 +213,6 @@ prompting-toolkit/
 
 Every prompt is now automatically analyzed and enhanced with your choice to accept or decline.
 
----
-
 ### Using `framework` (Python Library)
 
 ```python
@@ -247,8 +240,6 @@ result = optimizer.optimize(
 print(f"Optimized: {result.best_prompt}")
 ```
 
----
-
 ## 💡 Using Both Together
 
 **Example:** Enhanced user prompt → Framework strategy selection
@@ -262,8 +253,6 @@ print(f"Optimized: {result.best_prompt}")
 ```
 
 See [`examples/hook_to_framework/`](examples/hook_to_framework/) for complete integration examples.
-
----
 
 ## 📦 Installation Details
 
@@ -296,8 +285,6 @@ cp -r packages/hook ~/.claude/hooks/_packages/prompt-hook
 pip install prompting-framework  # After publishing to PyPI
 ```
 
----
-
 ## 🛠️ Development
 
 ### Code Quality
@@ -321,8 +308,6 @@ pip install pre-commit
 pre-commit install
 ```
 
----
-
 ## 🧪 Testing
 
 ```bash
@@ -337,8 +322,6 @@ pytest --cov=prompting_framework --cov-report=html
 # Test all packages from root
 pytest
 ```
-
----
 
 ## 📝 Migration from Original Packages
 
@@ -363,21 +346,15 @@ from prompting_framework import PromptingOrchestrator
 from prompting_framework import PromptingOrchestrator
 ```
 
----
-
 ## 🤝 Contributing
 
 Contributions welcome! Please see:
 - `packages/hook/CONTRIBUTING.md` - Hook-specific guidelines
 - `packages/framework/CONTRIBUTING.md` - Framework-specific guidelines
 
----
-
 ## 📄 License
 
 MIT License - see [LICENSE](LICENSE)
-
----
 
 ## 🗺️ Roadmap
 
@@ -387,15 +364,11 @@ MIT License - see [LICENSE](LICENSE)
 - [ ] Performance benchmarks and comparison charts
 - [ ] Integration tests covering both packages
 
----
-
 ## 📚 Original Documentation
 
 Preserved for reference:
 - [OLD_PROMPT_ENHANCEMENT_README.md](OLD_PROMPT_ENHANCEMENT_README.md) - Original `prompt-enhancement` docs
 - [OLD_PROMPTING_FRAMEWORK_README.md](OLD_PROMPTING_FRAMEWORK_README.md) - Original `prompting-framework` docs
-
----
 
 ## 🌟 Acknowledgments
 
